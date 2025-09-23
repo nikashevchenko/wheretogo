@@ -7,7 +7,7 @@
 <body>
 {% load static %}
 <div class="place-preview">
-    <img src="{% static 'default_image.png' %}" alt="Фото місця">
+    <img src="{% static 'images/no-pictures.png' %}" alt="Фото місця">
     <h3><a href="{% url 'place_detail' place.id %}">{{ place.name }}</a></h3>
     <p>{{ place.short_description }}...</p>
     <p>Тип: {{ place.place_type }}</p>
