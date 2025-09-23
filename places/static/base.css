@@ -1,0 +1,20 @@
+body {
+    color: #8b0000;
+    background-color: #ffe1fc;
+    text-align: center;
+    font-size: 200%;
+    font-family: Cambria;
+
+}
+button {
+    color: #ffe1fc;
+    text-align: center;
+    background-color: darkred;
+    font-size: 100%;
+    font-family: Cambria;
+    padding: 15px 32px;
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-top-left-radius: 12px;
+}

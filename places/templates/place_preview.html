@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список улюблених місць</title>
+</head>
+<body>
+{% load static %}
+<div class="place-preview">
+    <img src="{% static 'default_image.png' %}" alt="Фото місця">
+    <h3><a href="{% url 'place_detail' place.id %}">{{ place.name }}</a></h3>
+    <p>{{ place.short_description }}...</p>
+    <p>Тип: {{ place.place_type }}</p>
+    <p>Локація: {% if place.location %}{{ place.location }}{% else %}Secret place👀{% endif %}</p>
+    <p>Рейтинг: {{ place.get_rating_stars }}</p>
+    <p>Дата: {{ place.created_at|date:"d M Y" }}</p>
+</div>
+
+</body>
+</html>

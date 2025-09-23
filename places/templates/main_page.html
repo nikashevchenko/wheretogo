@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>wheretogo</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+
+</head>
+<body>
+   <h1>Куди піти?</h1>
+   <p> Цей сайт створений для того ,щоб допомогти обрати місце куди можна сходити повечеряти/погуляти/розважитись/тощо </p>
+   <p>Натисніть кнопку,щоб отримати ідею для відпочинку</p>
+   <form method="POST" action="{% url 'main_page' %}">
+    {% csrf_token %}
+    <button type="submit">Куди піти?</button>
+
+    </form>
+
+    {% if selected_place %}
+        <div id="result">
+            <h2>{{ selected_place.name }}</h2>
+            <p>{{ selected_place.description }}</p>
+            <p>Рейтинг: {{ selected_place.rating }} / 5</p>
+        </div>
+    {% endif %}
+   <p><a href="{% url 'add_place' %}">Додати нове місце</a></p>
+       <p><a href="{% url 'places_list' %}">Переглянути список місць</a></p>
+   </head>
+
+
+</body>
+</html>

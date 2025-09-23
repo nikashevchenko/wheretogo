@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ place.name }}</title>
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+
+</head>
+<body>
+ <h1>{{ place.name }}</h1>
+    <img src="{% static 'default_image.png' %}" alt="Фото місця">
+    <p><strong>Опис:</strong> {{ place.description }}</p>
+    <p><strong>Тип:</strong> {{ place.place_type }}</p>
+    <p><strong>Локація:</strong> {% if place.location %}{{ place.location }}{% else %}Secret place👀{% endif %}</p>
+    <p><strong>Рейтинг:</strong> {{ place.get_rating_stars }}</p>
+    <p><strong>Дата створення:</strong> {{ place.created_at|date:"d M Y" }}</p>
+    <a href="{% url 'places_list' %}">Повернутись до списку</a>
+
+</body>
+</html>

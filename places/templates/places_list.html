@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список улюблених місць</title>
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+</head>
+<body>
+<h1>Список улюблених місць</h1>
+    {% for place in places %}
+        {% include 'place_preview.html' with place=place %}
+    {% endfor %}
+</body>
+</html>
